@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle Tech - Christmas &amp; New Year Lucky Cards</title>
+    <style>
+        /* ============================================================
+           PURE INLINE CSS — ZERO EXTERNAL FRAMEWORKS (Instant Load)
+           ============================================================ */
+        :root {
+            --navy-950: #060e1a;
+            --navy-900: #0a1628;
+            --navy-800: #11223d;
+            --navy-700: #162a4a;
+            --gold-300: #ffe57f;
+            --gold-400: #ffd700;
+            --gold-500: #f59e0b;
+            --gold-600: #b45309;
+            --red-600: #dc2626;
+            --red-800: #991b1b;
+            --red-950: #450a0a;
+            --text-light: #f8fafc;
+            --text-muted: #bae6fd;
+            --emerald: #34d399;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--navy-950) 100%);
+            background-attachment: fixed;
+            color: var(--text-light);
+            font-family: system-ui, -apple-system, 'Noto Sans Myanmar', 'Myanmar Text', 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Background & Confetti Canvases */
+        #snowCanvas, #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snowCanvas { z-index: 1; }
+        #confettiCanvas { z-index: 60; }
+
+        /* Main Container */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 16px 14px 36px;
+        }
+
+        /* Festive Header */
+        .hero-card {
+            background: linear-gradient(180deg, rgba(22, 42, 74, 0.94) 0%, rgba(10, 22, 40, 0.95) 100%);
+            border: 1.5px solid rgba(255, 215, 0, 0.45);
+            border-radius: 20px;
+            padding: 18px 16px 16px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 229, 127, 0.25);
+            text-align: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(6, 14, 26, 0.65);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 999px;
+            padding: 5px 14px 5px 6px;
+        }
+
+        .logo-ring {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(135deg, #0c2f5b 0%, #0ea5e9 50%, #22c55e 100%);
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.38);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ffffff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img,
+        .logo-svg-fallback {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: var(--gold-300);
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .mascot-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+            margin: 6px auto 12px;
+        }
+
+        .svg-tree { width: 58px; height: 70px; }
+        .svg-robot { width: 72px; height: 74px; }
+        .svg-snowman { width: 50px; height: 60px; }
+
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-18deg); }
+        }
+        .robot-arm {
+            transform-origin: 18px 40px;
+            animation: waveHand 1.8s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.3;
+            background: linear-gradient(90deg, #fff6cc 0%, var(--gold-400) 45%, var(--gold-500) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 12px rgba(255, 215, 0, 0.18);
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle-pill {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--gold-600), var(--gold-400), var(--gold-600));
+            color: var(--navy-950);
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 0.4px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+            margin-bottom: 6px;
+        }
+
+        .hero-subtext {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(6, 14, 26, 0.78);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: var(--gold-300);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 8px var(--emerald);
+            flex-shrink: 0;
+            animation: pulseDot 1.6s infinite;
+        }
+        .status-dot.full {
+            background: #ef4444;
+            box-shadow: 0 0 8px #ef4444;
+            animation: none;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        .btn-reset {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+            color: var(--navy-950);
+            border: none;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+            transition: transform 0.15s ease;
+        }
+        .btn-reset:active {
+            transform: scale(0.95);
+        }
+
+        /* 10-Card Responsive Grid (2 cols mobile, 5 cols desktop) */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title { font-size: 2rem; }
+            .cards-grid { gap: 16px; }
+        }
+
+        @media (min-width: 900px) {
+            .cards-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 16px;
+            }
+            .svg-tree { width: 68px; height: 82px; }
+            .svg-robot { width: 82px; height: 84px; }
+            .svg-snowman { width: 58px; height: 70px; }
+        }
+
+        /* 3D Flip Card Mechanics */
+        .card-perspective {
+            perspective: 1000px;
+            height: 222px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            border-radius: 16px;
+        }
+
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 10px;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Identical Front Face for ALL 10 Cards (No hints!) */
+        .card-front {
+            background: linear-gradient(155deg, #162a4a 0%, #0a1628 100%);
+            border: 2px solid var(--gold-400);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), inset 0 0 18px rgba(255, 215, 0, 0.08);
+        }
+
+        .corner-sparkle {
+            position: absolute;
+            font-size: 0.72rem;
+            color: rgba(255, 229, 127, 0.75);
+            pointer-events: none;
+        }
+        .sp-tl { top: 8px; left: 10px; }
+        .sp-tr { top: 8px; right: 10px; }
+        .sp-bl { bottom: 8px; left: 10px; }
+        .sp-br { bottom: 8px; right: 10px; }
+
+        .card-number {
+            font-size: 3.1rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--gold-400);
+            text-shadow: 0 0 16px rgba(255, 215, 0, 0.6), 0 3px 6px rgba(0, 0, 0, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .card-tap-hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Back Face */
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(155deg, #1b345b 0%, #0d1d36 100%);
+            border: 2px solid var(--gold-300);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            justify-content: flex-start;
+            padding-top: 28px;
+        }
+
+        .card-back-lucky {
+            background: linear-gradient(155deg, #991b1b 0%, #450a0a 60%, #0a1628 100%);
+            border: 2px solid var(--gold-400);
+            box-shadow: 0 0 28px rgba(255, 215, 0, 0.45);
+        }
+
+        .back-num-badge {
+            position: absolute;
+            top: 7px;
+            left: 8px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.42);
+            color: var(--gold-300);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+        }
+
+        .zoom-btn {
+            position: absolute;
+            top: 6px;
+            right: 7px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            background: rgba(0, 0, 0, 0.4);
+            color: var(--gold-300);
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--gold-300);
+            line-height: 1.25;
+            margin-bottom: 5px;
+        }
+
+        .card-wish-preview {
+            font-size: 0.69rem;
+            line-height: 1.4;
+            color: #ffffff;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-status-chip {
+            margin-top: auto;
+            font-size: 0.64rem;
+            font-weight: 800;
+            background: var(--gold-400);
+            color: var(--navy-950);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* Telegram Claim Button */
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #2aabee 0%, #229ED9 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 800;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 5px 14px rgba(34, 158, 217, 0.42);
+            transition: transform 0.15s ease;
+        }
+        .btn-telegram:active {
+            transform: scale(0.96);
+        }
+        .btn-telegram-sm {
+            margin-top: 6px;
+            font-size: 0.62rem;
+            line-height: 1.2;
+            padding: 5px 8px;
+            width: 100%;
+        }
+        .btn-telegram-lg {
+            width: 100%;
+            font-size: 0.9rem;
+            padding: 11px 16px;
+            margin-bottom: 12px;
+        }
+        .tg-icon-sm { width: 13px; height: 13px; flex-shrink: 0; }
+        .tg-icon-lg { width: 19px; height: 19px; flex-shrink: 0; }
+
+        /* Full-Screen Wish Reader Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(4, 9, 18, 0.84);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(160deg, #162a4a 0%, #0a1628 100%);
+            border: 2px solid var(--gold-400);
+            border-radius: 22px;
+            padding: 28px 20px 22px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            margin: auto;
+        }
+
+        .modal-card.lucky-win {
+            background: linear-gradient(160deg, #991b1b 0%, #450a0a 58%, #0a1628 100%);
+            border-color: var(--gold-300);
+            box-shadow: 0 0 42px rgba(255, 215, 0, 0.45);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.88) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            background: rgba(0, 0, 0, 0.45);
+            color: var(--gold-300);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-badge {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: var(--gold-300);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .modal-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 12px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold-300);
+            margin-bottom: 12px;
+        }
+
+        .modal-wish {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .modal-ss-box {
+            background: rgba(255, 215, 0, 0.16);
+            border: 1px solid rgba(255, 229, 127, 0.75);
+            color: #fef3c7;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Telegram QR Card inside Modal */
+        .modal-qr-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 12px;
+            margin: 0 auto 14px;
+            max-width: 220px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            color: #0f172a;
+            text-align: center;
+        }
+        .modal-qr-img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto 6px;
+        }
+        .modal-qr-fallback {
+            display: none;
+            padding: 14px 8px;
+            border-radius: 10px;
+            background: #f0f9ff;
+            border: 1.5px dashed #229ED9;
+            margin-bottom: 6px;
+        }
+        .modal-qr-fallback svg {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 6px;
+            display: block;
+        }
+        .modal-qr-fallback a {
+            color: #229ED9;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+        .modal-qr-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-modal-done {
+            background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+            color: var(--navy-950);
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 10px 26px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+        }
+
+        /* Footer */
+        .app-footer {
+            margin-top: 26px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 215, 0, 0.25);
+            text-align: center;
+        }
+
+        .footer-wish {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--gold-300);
+        }
+    </style>
+</head>
+<body>
+    <!-- Lightweight Snow & Confetti Canvases -->
+    <canvas id="snowCanvas"></canvas>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="app-shell">
+        <!-- Festive Header -->
+        <header class="hero-card">
+            <div class="hero-top-row">
+                <!-- Official Castle Tech Circular Logo with Detailed Inline SVG Fallback -->
+                <div class="logo-badge">
+                    <div class="logo-ring" aria-label="Castle Tech Official Logo">
+                        <div class="logo-circle">
+                            <img
+                                src="8068.jpg"
+                                alt="Castle Tech Logo"
+                                class="logo-img"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                            />
+                            <svg
+                                class="logo-svg-fallback"
+                                style="display: none;"
+                                viewBox="0 0 120 120"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-label="Castle Tech Logo Fallback"
+                            >
+                                <defs>
+                                    <linearGradient id="ctRingGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0b2a52"/>
+                                        <stop offset="50%" stop-color="#0284c7"/>
+                                        <stop offset="100%" stop-color="#4ade80"/>
+                                    </linearGradient>
+                                    <linearGradient id="ctTowerGrad" x1="15%" y1="100%" x2="85%" y2="0%">
+                                        <stop offset="0%" stop-color="#082447"/>
+                                        <stop offset="42%" stop-color="#0284c7"/>
+                                        <stop offset="72%" stop-color="#06b6d4"/>
+                                        <stop offset="100%" stop-color="#65e842"/>
+                                    </linearGradient>
+                                    <linearGradient id="ctPowerGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#0284c7"/>
+                                        <stop offset="100%" stop-color="#4ade80"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="60" cy="60" r="57" fill="#ffffff" stroke="url(#ctRingGrad)" stroke-width="3.2"/>
+                                <rect x="29" y="84" width="62" height="3.2" rx="1.5" fill="#0b2f5a"/>
+                                <path d="M36 84 V69 H42 V60 H39 V38 H43 V27 H51 V34 H56 V21 H64 V34 H69 V27 H77 V38 H81 V60 H78 V69 H84 V84 Z" fill="url(#ctTowerGrad)"/>
+                                <path d="M51 34 H56 V84 H51 Z" fill="rgba(255,255,255,0.08)"/>
+                                <path d="M64 34 H69 V84 H64 Z" fill="rgba(0,0,0,0.12)"/>
+                                <g stroke="#7dd3fc" stroke-width="1.3" fill="none" stroke-linecap="round">
+                                    <path d="M50 56 H43 L40 53"/>
+                                    <path d="M50 61 H42 L39 64"/>
+                                    <path d="M70 56 H77 L80 53"/>
+                                    <path d="M70 61 H78 L81 64"/>
+                                    <path d="M55 48 V41 L52 38"/>
+                                    <path d="M65 48 V41 L68 38"/>
+                                    <path d="M55 68 V75 L52 79"/>
+                                    <path d="M65 68 V75 L68 79"/>
+                                </g>
+                                <g fill="#bae6fd">
+                                    <circle cx="40" cy="53" r="1.4"/>
+                                    <circle cx="39" cy="64" r="1.4"/>
+                                    <circle cx="80" cy="53" r="1.4"/>
+                                    <circle cx="81" cy="64" r="1.4"/>
+                                    <circle cx="52" cy="38" r="1.4"/>
+                                    <circle cx="68" cy="38" r="1.4"/>
+                                    <circle cx="52" cy="79" r="1.4"/>
+                                    <circle cx="68" cy="79" r="1.4"/>
+                                </g>
+                                <rect x="49" y="48" width="22" height="20" rx="4" fill="#0b3b66" stroke="#38bdf8" stroke-width="1.4"/>
+                                <path d="M60 52.5 V57.5" stroke="url(#ctPowerGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M55.2 55.6 A5.6 5.6 0 1 0 64.8 55.6" fill="none" stroke="url(#ctPowerGrad)" stroke-width="2.3" stroke-linecap="round"/>
+                                <text x="60" y="101" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.2">
+                                    <tspan fill="#0c2f5b">Castle</tspan>
+                                    <tspan fill="#0d9488"> Tech</tspan>
+                                </text>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="logo-text">Castle Tech</span>
+                </div>
+                <span style="font-size: 1.25rem;" aria-hidden="true">❄️✨</span>
+            </div>
+
+            <!-- Inline SVG Christmas Tree, Waving Robot Mascot & Snowman -->
+            <div class="mascot-row" aria-hidden="true">
+                <svg class="svg-tree" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="34" y="80" width="12" height="16" rx="2" fill="#78350f"/>
+                    <polygon points="40,12 16,44 64,44" fill="#15803d"/>
+                    <polygon points="40,28 12,62 68,62" fill="#16a34a"/>
+                    <polygon points="40,46 8,82 72,82" fill="#22c55e"/>
+                    <polygon points="40,2 43,10 51,10 44.5,15 47,22 40,17.5 33,22 35.5,15 29,10 37,10" fill="#ffd700"/>
+                    <circle cx="28" cy="40" r="3.2" fill="#ef4444"/>
+                    <circle cx="50" cy="42" r="3.2" fill="#ffd700"/>
+                    <circle cx="24" cy="58" r="3.5" fill="#38bdf8"/>
+                    <circle cx="54" cy="60" r="3.5" fill="#ef4444"/>
+                    <circle cx="38" cy="74" r="3.8" fill="#ffd700"/>
+                    <circle cx="58" cy="76" r="3.2" fill="#38bdf8"/>
+                </svg>
+
+                <svg class="svg-robot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <g class="robot-arm">
+                        <rect x="10" y="36" width="12" height="24" rx="6" fill="#0284c7"/>
+                        <circle cx="16" cy="34" r="6" fill="#e2e8f0"/>
+                    </g>
+                    <rect x="26" y="58" width="48" height="34" rx="12" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="2"/>
+                    <text x="50" y="79" text-anchor="middle" fill="#ffd700" font-size="8" font-weight="800">Castle Tech</text>
+                    <rect x="76" y="60" width="12" height="22" rx="6" fill="#0284c7"/>
+                    <rect x="24" y="24" width="52" height="36" rx="14" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="30" y="30" width="40" height="24" rx="9" fill="#0f172a"/>
+                    <path d="M37 43 Q41 37 45 43" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M55 43 Q59 37 63 43" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="18" y="34" width="6" height="16" rx="3" fill="#06b6d4"/>
+                    <rect x="76" y="34" width="6" height="16" rx="3" fill="#06b6d4"/>
+                    <path d="M26 26 C32 4 64 4 74 26 Z" fill="#dc2626"/>
+                    <rect x="23" y="22" width="54" height="7" rx="3.5" fill="#ffffff"/>
+                    <circle cx="76" cy="14" r="6" fill="#ffffff"/>
+                </svg>
+
+                <svg class="svg-snowman" viewBox="0 0 70 86" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="35" cy="60" r="20" fill="#ffffff"/>
+                    <circle cx="35" cy="34" r="14" fill="#ffffff"/>
+                    <circle cx="30" cy="31" r="2.2" fill="#0f172a"/>
+                    <circle cx="40" cy="31" r="2.2" fill="#0f172a"/>
+                    <polygon points="35,34 48,37 35,40" fill="#f97316"/>
+                    <rect x="22" y="44" width="26" height="6" rx="3" fill="#dc2626"/>
+                    <rect x="40" y="46" width="6" height="16" rx="2" fill="#dc2626"/>
+                    <rect x="24" y="18" width="22" height="4" rx="2" fill="#1e293b"/>
+                    <rect x="27" y="6" width="16" height="14" rx="2" fill="#1e293b"/>
+                    <rect x="27" y="15" width="16" height="3" fill="#dc2626"/>
+                    <circle cx="35" cy="57" r="2" fill="#0f172a"/>
+                    <circle cx="35" cy="66" r="2" fill="#0f172a"/>
+                </svg>
+            </div>
+
+            <h1 class="hero-title">Merry Christmas &amp; Happy New Year ပါ ✨</h1>
+            <div class="hero-subtitle-pill">PICK YOUR LUCKY NUMBER!</div>
+            <p class="hero-subtext">(၁ မှ ၁၀ အထိ ကံစမ်းဆုတောင်းများ)</p>
+
+            <div class="controls-row">
+                <div class="live-badge">
+                    <span id="liveDot" class="status-dot"></span>
+                    <span id="liveCounterText">🎁 အထူးလက်ဆောင်: 5 / 5 ကျန်</span>
+                </div>
+                <button type="button" id="flipAllBtn" class="btn-reset">
+                    <span>🔄</span>
+                    <span>ပြန်စမည် (Flip All Back)</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ALL 10 CARDS RENDERED DIRECTLY IN HTML (ALWAYS INSTANTLY VISIBLE) -->
+        <main>
+            <div id="cardsGrid" class="cards-grid">
+
+                <!-- Card 1 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="1" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">1</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#1</div>
+                            <button type="button" class="zoom-btn" data-zoom="1" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M32 6 C44 16 48 30 46 44 L18 44 C16 30 20 16 32 6 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5"/><circle cx="32" cy="26" r="6" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2"/><path d="M18 36 L8 46 L18 46 Z" fill="#ef4444"/><path d="M46 36 L56 46 L46 46 Z" fill="#ef4444"/><path d="M25 44 L32 58 L39 44 Z" fill="#f59e0b"/><path d="M28 44 L32 53 L36 44 Z" fill="#fef08a"/></svg>
+                            </div>
+                            <div class="card-title">SSD Speed</div>
+                            <div class="card-wish-preview">SSD လို မြန်ဆန်သွက်လက်ပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="2" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">2</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#2</div>
+                            <button type="button" class="zoom-btn" data-zoom="2" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M32 6 L52 14 V30 C52 44 43 54 32 58 C21 54 12 44 12 30 V14 Z" fill="#0284c7" stroke="#7dd3fc" stroke-width="2.5"/><path d="M19 32 H26 L29 24 L34 40 L38 29 L41 32 H46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="46" r="9" fill="#22c55e" stroke="#fff" stroke-width="2"/><path d="M44 46.5 L47 49.5 L52.5 43.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="card-title">Health &amp; Protection</div>
+                            <div class="card-wish-preview">Error ကင်းပြီး ကျန်းမာပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="3" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">3</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#3</div>
+                            <button type="button" class="zoom-btn" data-zoom="3" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><g stroke="#ffd700" stroke-width="3" stroke-linecap="round"><line x1="22" y1="8" x2="22" y2="16"/><line x1="32" y1="8" x2="32" y2="16"/><line x1="42" y1="8" x2="42" y2="16"/><line x1="22" y1="48" x2="22" y2="56"/><line x1="32" y1="48" x2="32" y2="56"/><line x1="42" y1="48" x2="42" y2="56"/><line x1="8" y1="22" x2="16" y2="22"/><line x1="8" y1="32" x2="16" y2="32"/><line x1="8" y1="42" x2="16" y2="42"/><line x1="48" y1="22" x2="56" y2="22"/><line x1="48" y1="32" x2="56" y2="32"/><line x1="48" y1="42" x2="56" y2="42"/></g><rect x="16" y="16" width="32" height="32" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="32" y="36" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="800">CPU</text></svg>
+                            </div>
+                            <div class="card-title">CPU Performance</div>
+                            <div class="card-wish-preview">CPU Performance မြန်ဆန်သလို အဆမတန် အောင်မြင်ပါစေ! 🚀</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="4" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">4</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#4</div>
+                            <button type="button" class="zoom-btn" data-zoom="4" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="20" width="42" height="24" rx="4" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/><rect x="50" y="26" width="6" height="12" rx="2" fill="#e2e8f0"/><rect x="12" y="24" width="9" height="16" rx="1.5" fill="#22c55e"/><rect x="24" y="24" width="9" height="16" rx="1.5" fill="#22c55e"/><rect x="36" y="24" width="10" height="16" rx="1.5" fill="#4ade80"/><path d="M48 48 C48 48 40 42 40 37 C40 34 42.5 32 45 32 C46.8 32 48 33.4 48 33.4 C48 33.4 49.2 32 51 32 C53.5 32 56 34 56 37 C56 42 48 48 48 48 Z" fill="#ef4444" stroke="#fff" stroke-width="1.5"/></svg>
+                            </div>
+                            <div class="card-title">Love &amp; Warmth</div>
+                            <div class="card-wish-preview">100% Full Battery &amp; နွေးထွေးပျော်ရွှင်ပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="5" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">5</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#5</div>
+                            <button type="button" class="zoom-btn" data-zoom="5" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><polygon points="30,6 37,22 54,23 41,34 45,51 30,42 15,51 19,34 6,23 23,22" fill="#ffd700" stroke="#fef08a" stroke-width="2"/><circle cx="48" cy="48" r="11" fill="#16a34a" stroke="#fff" stroke-width="2"/><path d="M48 53 V43 M43.5 47.5 L48 43 L52.5 47.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="card-title">Life Upgrade</div>
+                            <div class="card-wish-preview">အကောင်းဆုံး Upgrade ဖြစ်ပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="6" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">6</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#6</div>
+                            <button type="button" class="zoom-btn" data-zoom="6" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M18 32 C10 22 10 42 18 32 C24 24 40 40 46 32 C54 22 54 42 46 32 C40 24 24 40 18 32 Z" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18" r="2.2" fill="#ffd700"/><circle cx="52" cy="46" r="2.2" fill="#ffd700"/></svg>
+                            </div>
+                            <div class="card-title">Smooth Journey</div>
+                            <div class="card-wish-preview">အရာရာ ချောမွေ့အဆင်ပြေပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 (IDENTICAL FRONT — NO HINT!) -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="7" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">7</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back card-back-lucky">
+                            <div class="back-num-badge">#7</div>
+                            <button type="button" class="zoom-btn" data-zoom="7" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="10" width="24" height="30" rx="3" fill="#dc2626" stroke="#ffd700" stroke-width="2"/><path d="M30 16 L42 25 L54 16" fill="none" stroke="#ffd700" stroke-width="2"/><circle cx="42" cy="25" r="3" fill="#ffd700"/><rect x="10" y="28" width="34" height="26" rx="3" fill="#ffd700" stroke="#fff3b0" stroke-width="1.8"/><rect x="8" y="23" width="38" height="7" rx="2" fill="#f59e0b"/><rect x="24" y="23" width="6" height="31" fill="#dc2626"/></svg>
+                            </div>
+                            <div class="card-title">KBZPay Lucky Gift (ပေါက်မဲ!)</div>
+                            <div id="card7WishText" class="card-wish-preview">🎉 KBZPay ၂,၀၀၀ ကျပ် ကံထူးရှင်! 🎁</div>
+                            <a id="card7TelegramBtn" href="https://t.me/castletech01" target="_blank" rel="noopener noreferrer" class="btn-telegram btn-telegram-sm">
+                                <svg class="tg-icon-sm" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                                <span>Telegram သို့ SS ပို့ရန်</span>
+                            </a>
+                            <div id="card7ChipText" class="card-status-chip">ကျန်ရှိ: 5 / 5 ဦး</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="8" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">8</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#8</div>
+                            <button type="button" class="zoom-btn" data-zoom="8" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M10 25 Q32 7 54 25" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/><path d="M18 35 Q32 22 46 35" fill="none" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round"/><path d="M26 44 Q32 38 38 44" fill="none" stroke="#e0f2fe" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="52" r="3.5" fill="#38bdf8"/><polygon points="50,36 52.3,41 58,41.4 53.6,45 55,50.5 50,47.5 45,50.5 46.4,45 42,41.4 47.7,41" fill="#ffd700"/></svg>
+                            </div>
+                            <div class="card-title">Opportunities</div>
+                            <div class="card-wish-preview">အခွင့်အလမ်းကောင်းတွေ ချိတ်ဆက်မိပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="9" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">9</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#9</div>
+                            <button type="button" class="zoom-btn" data-zoom="9" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M18 42 H46 A10 10 0 0 0 47 22 A14 14 0 0 0 21 19 A11 11 0 0 0 18 42 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="2.5"/><path d="M32 54 V34 M25 40 L32 33 L39 40" fill="none" stroke="#ffd700" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="card-title">Bright Future &amp; Abundance</div>
+                            <div class="card-wish-preview">Cloud Storage လို အကန့်အသတ်မဲ့ ပျော်ရွှင်မှုတွေ သိမ်းဆည်းပြီး အမြဲတောက်ပပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="card-perspective">
+                    <div class="card-inner" data-card="10" role="button" tabindex="0">
+                        <div class="card-face card-front">
+                            <span class="corner-sparkle sp-tl">❄</span><span class="corner-sparkle sp-tr">❄</span>
+                            <span class="corner-sparkle sp-bl">✦</span><span class="corner-sparkle sp-br">✦</span>
+                            <div class="card-number">10</div>
+                            <div class="card-tap-hint">နှိပ်ပြီး ဖွင့်ကြည့်ပါ ✨</div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="back-num-badge">#10</div>
+                            <button type="button" class="zoom-btn" data-zoom="10" aria-label="Read full card">🔍</button>
+                            <div class="card-icon">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M32 28 L18 10 M32 28 L32 6 M32 28 L46 10" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/><rect x="14" y="30" width="36" height="24" rx="3" fill="#dc2626" stroke="#ffd700" stroke-width="2"/><rect x="29" y="30" width="6" height="24" fill="#ffd700"/><g transform="rotate(-18 14 30)"><rect x="10" y="21" width="38" height="7" rx="2" fill="#ef4444" stroke="#ffd700" stroke-width="1.8"/></g></svg>
+                            </div>
+                            <div class="card-title">Dream Big</div>
+                            <div class="card-wish-preview">အိပ်မက်တွေ အားလုံး အမှန်ဖြစ်ပါစေ!</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p class="footer-wish">With sincere wishes, Castle Tech Team 🎄</p>
+        </footer>
+    </div>
+
+    <!-- Full-Screen Wish Reader Modal -->
+    <div id="wishModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div id="modalCard" class="modal-card">
+            <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close">×</button>
+            <div id="modalBadge" class="modal-badge">No. 1</div>
+            <div id="modalIcon" class="modal-icon"></div>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <p id="modalWish" class="modal-wish"></p>
+            <div id="modalExtra" class="modal-ss-box" style="display: none;"></div>
+            <!-- Telegram QR Code Card (Card #7 Winning State Only) -->
+            <div id="modalQrCard" class="modal-qr-card" style="display: none;">
+                <img
+                    id="modalQrImg"
+                    src="17172.png"
+                    alt="Castle Tech Telegram QR Code"
+                    class="modal-qr-img"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <div class="modal-qr-fallback">
+                    <svg viewBox="0 0 24 24" fill="#229ED9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                    </svg>
+                    <a href="https://t.me/castletech01" target="_blank" rel="noopener noreferrer">t.me/castletech01</a>
+                </div>
+                <div class="modal-qr-label">@CASTLETECH01 • t.me/castletech01</div>
+            </div>
+            <!-- Telegram Claim Button (Card #7 Winning State Only) -->
+            <a
+                id="modalTelegramBtn"
+                href="https://t.me/castletech01"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-telegram btn-telegram-lg"
+                style="display: none;"
+            >
+                <svg class="tg-icon-lg" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                </svg>
+                <span>Telegram သို့ SS ပို့ရန် (@CASTLETECH01)</span>
+            </a>
+            <button type="button" id="modalDoneBtn" class="btn-modal-done">ပိတ်မည် (Close)</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         PART 1: SAFE, ERROR-FREE INTERACTION SCRIPT (Wrapped in try/catch)
+         ============================================================ -->
+    <script>
+        (function () {
+            "use strict";
+
+            try {
+                var MAX_CLAIMS = 5;
+                var INITIAL_RESERVED = 0; // Reset to 0 claimed -> full 5/5 live slots remaining
+                var DEVICE_WIN_KEY = "castle_tech_card7_won_2026";
+
+                window.__luckyState = {
+                    claimedCount: INITIAL_RESERVED,
+                    maxClaims: MAX_CLAIMS,
+                    hasWonOnDevice: false
+                };
+
+                try {
+                    if (localStorage.getItem(DEVICE_WIN_KEY) === "true") {
+                        window.__luckyState.hasWonOnDevice = true;
+                    }
+                } catch (e) {}
+
+                var cardMeta = {
+                    1: { title: "SSD Speed", wish: "SSD လို မြန်ဆန်သွက်လက်ပါစေ!" },
+                    2: { title: "Health & Protection", wish: "Error ကင်းပြီး ကျန်းမာပါစေ!" },
+                    3: { title: "CPU Performance", wish: "CPU Performance မြန်ဆန်သလို အဆမတန် အောင်မြင်ပါစေ! 🚀" },
+                    4: { title: "Love & Warmth", wish: "100% Full Battery & နွေးထွေးပျော်ရွှင်ပါစေ!" },
+                    5: { title: "Life Upgrade", wish: "အကောင်းဆုံး Upgrade ဖြစ်ပါစေ!" },
+                    6: { title: "Smooth Journey", wish: "အရာရာ ချောမွေ့အဆင်ပြေပါစေ!" },
+                    7: {
+                        title: "KBZPay Lucky Gift (ပေါက်မဲ!)",
+                        isLucky: true,
+                        wishWon: "🎉 ဂုဏ်ယူပါတယ်! သင်ဟာ Castle Tech ရဲ့ Christmas ကံထူးရှင် ဖြစ်သွားပါပြီ! KBZPay ၂,၀၀၀ ကျပ် ကံထူးရှင်! 🎁 လက်ဆောင်ထုတ်ယူရန် Screenshot (SS) ရိုက်ပြီး Telegram (@CASTLETECH01) သို့ ပို့ပေးပါနော်!",
+                        wishFull: "🎅 ဒီတစ်ကြိမ်တော့ မီလိုက်ဘူးနော်! ၅ ဦးပြည့်သွားပါပြီ။ Merry Christmas & Happy New Year ပါ! နောက်နှစ်မှ ထပ်ပြီး ကံစမ်းလိုက်ကြစို့နော် ✨"
+                    },
+                    8: { title: "Opportunities", wish: "အခွင့်အလမ်းကောင်းတွေ ချိတ်ဆက်မိပါစေ!" },
+                    9: { title: "Bright Future & Abundance", wish: "Cloud Storage လို အကန့်အသတ်မဲ့ ပျော်ရွှင်မှုတွေ သိမ်းဆည်းပြီး အမြဲတောက်ပပါစေ!" },
+                    10: { title: "Dream Big", wish: "အိပ်မက်တွေ အားလုံး အမှန်ဖြစ်ပါစေ!" }
+                };
+
+                function getRemaining() {
+                    return Math.max(0, window.__luckyState.maxClaims - window.__luckyState.claimedCount);
+                }
+
+                window.updateLiveCounterUI = function () {
+                    try {
+                        var remaining = getRemaining();
+                        var isFull = remaining <= 0;
+                        var won = window.__luckyState.hasWonOnDevice;
+
+                        var dot = document.getElementById("liveDot");
+                        var text = document.getElementById("liveCounterText");
+                        if (dot && text) {
+                            if (isFull && !won) {
+                                text.textContent = "🎁 အထူးလက်ဆောင်: ပြည့်သွားပါပြီ (0 / 5 ကျန်)";
+                                dot.className = "status-dot full";
+                            } else {
+                                text.textContent = "🎁 အထူးလက်ဆောင်: " + remaining + " / " + MAX_CLAIMS + " ကျန်";
+                                dot.className = "status-dot";
+                            }
+                        }
+
+                        var wishEl = document.getElementById("card7WishText");
+                        var chipEl = document.getElementById("card7ChipText");
+                        var tgBtnEl = document.getElementById("card7TelegramBtn");
+                        if (wishEl && chipEl) {
+                            if (won || !isFull) {
+                                wishEl.textContent = "🎉 KBZPay ၂,၀၀၀ ကျပ် ကံထူးရှင်! 🎁";
+                                chipEl.textContent = "ကျန်ရှိ: " + remaining + " / " + MAX_CLAIMS + " ဦး";
+                                if (tgBtnEl) tgBtnEl.style.display = "inline-flex";
+                            } else {
+                                wishEl.textContent = "🎅 ဒီတစ်ကြိမ်တော့ မီလိုက်ဘူးနော်! ၅ ဦးပြည့်သွားပါပြီ။";
+                                chipEl.textContent = "၅ ဦးပြည့်ပါပြီ";
+                                if (tgBtnEl) tgBtnEl.style.display = "none";
+                            }
+                        }
+                    } catch (e) {}
+                };
+
+                function markDeviceWon() {
+                    window.__luckyState.hasWonOnDevice = true;
+                    try {
+                        localStorage.setItem(DEVICE_WIN_KEY, "true");
+                    } catch (e) {}
+                }
+
+                window.openWishModal = function (num) {
+                    try {
+                        var meta = cardMeta[num];
+                        if (!meta) return;
+
+                        var cardEl = document.querySelector('.card-inner[data-card="' + num + '"]');
+                        var iconEl = cardEl ? cardEl.querySelector(".card-icon") : null;
+
+                        var modal = document.getElementById("wishModal");
+                        var modalCard = document.getElementById("modalCard");
+                        var badge = document.getElementById("modalBadge");
+                        var icon = document.getElementById("modalIcon");
+                        var title = document.getElementById("modalTitle");
+                        var wish = document.getElementById("modalWish");
+                        var extra = document.getElementById("modalExtra");
+                        var qrCard = document.getElementById("modalQrCard");
+                        var tgBtn = document.getElementById("modalTelegramBtn");
+
+                        icon.innerHTML = iconEl ? iconEl.innerHTML : "";
+                        title.textContent = meta.title;
+
+                        if (meta.isLucky) {
+                            var rem = getRemaining();
+                            var isWinner = window.__luckyState.hasWonOnDevice || rem > 0;
+                            if (isWinner) {
+                                modalCard.className = "modal-card lucky-win";
+                                badge.textContent = "No. 7 • ကျန်ရှိ: " + rem + " / " + MAX_CLAIMS + " ဦး";
+                                wish.textContent = meta.wishWon;
+                                extra.style.display = "block";
+                                extra.textContent = "📸 ယခုမျက်နှာပြင်ကို Screenshot (SS) ရိုက်ပြီး Telegram (@CASTLETECH01) သို့ ပို့ပေးပါ!";
+                                qrCard.style.display = "block";
+                                tgBtn.style.display = "inline-flex";
+                            } else {
+                                modalCard.className = "modal-card";
+                                badge.textContent = "No. 7 • ၅ ဦးပြည့်ပါပြီ (0 / " + MAX_CLAIMS + ")";
+                                wish.textContent = meta.wishFull;
+                                extra.style.display = "none";
+                                qrCard.style.display = "none";
+                                tgBtn.style.display = "none";
+                            }
+                        } else {
+                            modalCard.className = "modal-card";
+                            badge.textContent = "No. " + num;
+                            wish.textContent = meta.wish;
+                            extra.style.display = "none";
+                            qrCard.style.display = "none";
+                            tgBtn.style.display = "none";
+                        }
+
+                        modal.classList.add("open");
+                    } catch (e) {}
+                };
+
+                function closeModal() {
+                    try {
+                        document.getElementById("wishModal").classList.remove("open");
+                    } catch (e) {}
+                }
+
+                async function handleLuckyFlip() {
+                    try {
+                        if (window.__luckyState.hasWonOnDevice) {
+                            launchConfetti();
+                            window.openWishModal(7);
+                            return;
+                        }
+
+                        if (typeof window.__attemptFirebaseClaim === "function") {
+                            var res = await window.__attemptFirebaseClaim();
+                            if (res && res.status === "won") {
+                                markDeviceWon();
+                                launchConfetti();
+                            }
+                        } else if (getRemaining() > 0) {
+                            window.__luckyState.claimedCount += 1;
+                            markDeviceWon();
+                            launchConfetti();
+                        }
+                    } catch (e) {
+                        if (getRemaining() > 0 && !window.__luckyState.hasWonOnDevice) {
+                            window.__luckyState.claimedCount += 1;
+                            markDeviceWon();
+                            launchConfetti();
+                        }
+                    }
+
+                    window.updateLiveCounterUI();
+                    window.openWishModal(7);
+                }
+
+                // Bind Click Handlers to Pre-rendered Cards
+                var cardInners = document.querySelectorAll(".card-inner");
+                for (var i = 0; i < cardInners.length; i++) {
+                    (function (inner) {
+                        var num = parseInt(inner.getAttribute("data-card"), 10);
+                        inner.addEventListener("click", function () {
+                            if (!inner.classList.contains("is-flipped")) {
+                                inner.classList.add("is-flipped");
+                                if (num === 7) {
+                                    handleLuckyFlip();
+                                }
+                            } else {
+                                window.openWishModal(num);
+                            }
+                        });
+                    })(cardInners[i]);
+                }
+
+                // Bind Zoom Buttons
+                var zoomBtns = document.querySelectorAll(".zoom-btn");
+                for (var j = 0; j < zoomBtns.length; j++) {
+                    (function (btn) {
+                        btn.addEventListener("click", function (ev) {
+                            ev.stopPropagation();
+                            var num = parseInt(btn.getAttribute("data-zoom"), 10);
+                            window.openWishModal(num);
+                        });
+                    })(zoomBtns[j]);
+                }
+
+                // Prevent Card #7 Telegram button click from toggling modal
+                var card7Tg = document.getElementById("card7TelegramBtn");
+                if (card7Tg) {
+                    card7Tg.addEventListener("click", function (ev) {
+                        ev.stopPropagation();
+                    });
+                }
+
+                // Flip All Back
+                var flipAllBtn = document.getElementById("flipAllBtn");
+                if (flipAllBtn) {
+                    flipAllBtn.addEventListener("click", function () {
+                        var flipped = document.querySelectorAll(".card-inner.is-flipped");
+                        for (var k = 0; k < flipped.length; k++) {
+                            flipped[k].classList.remove("is-flipped");
+                        }
+                    });
+                }
+
+                // Modal Close Listeners
+                document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+                document.getElementById("modalDoneBtn").addEventListener("click", closeModal);
+                document.getElementById("wishModal").addEventListener("click", function (ev) {
+                    if (ev.target === this) closeModal();
+                });
+                document.addEventListener("keydown", function (ev) {
+                    if (ev.key === "Escape") closeModal();
+                });
+
+                // Lightweight Snow & Confetti
+                var snowCanvas = document.getElementById("snowCanvas");
+                var snowCtx = snowCanvas.getContext("2d");
+                var confettiCanvas = document.getElementById("confettiCanvas");
+                var confettiCtx = confettiCanvas.getContext("2d");
+                var flakes = [];
+                var confetti = [];
+                var confettiActive = false;
+
+                function resize() {
+                    snowCanvas.width = window.innerWidth;
+                    snowCanvas.height = window.innerHeight;
+                    confettiCanvas.width = window.innerWidth;
+                    confettiCanvas.height = window.innerHeight;
+                }
+
+                function initSnow() {
+                    flakes = [];
+                    var count = Math.min(45, Math.floor(window.innerWidth / 22));
+                    for (var i = 0; i < count; i++) {
+                        flakes.push({
+                            x: Math.random() * snowCanvas.width,
+                            y: Math.random() * snowCanvas.height,
+                            r: Math.random() * 2 + 0.8,
+                            s: Math.random() * 0.65 + 0.25,
+                            o: Math.random() * 0.45 + 0.2
+                        });
+                    }
+                }
+
+                function drawSnow() {
+                    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+                    for (var i = 0; i < flakes.length; i++) {
+                        var f = flakes[i];
+                        snowCtx.beginPath();
+                        snowCtx.fillStyle = "rgba(255,255,255," + f.o + ")";
+                        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        snowCtx.fill();
+                        f.y += f.s;
+                        f.x += Math.sin(f.y * 0.014) * 0.3;
+                        if (f.y > snowCanvas.height) {
+                            f.y = -4;
+                            f.x = Math.random() * snowCanvas.width;
+                        }
+                    }
+                    requestAnimationFrame(drawSnow);
+                }
+
+                function launchConfetti() {
+                    var colors = ["#ffd700", "#ffe57f", "#ef4444", "#22c55e", "#38bdf8", "#ffffff"];
+                    for (var i = 0; i < 75; i++) {
+                        confetti.push({
+                            x: confettiCanvas.width / 2,
+                            y: confettiCanvas.height / 2,
+                            vx: (Math.random() - 0.5) * 14,
+                            vy: (Math.random() - 0.85) * 14,
+                            sz: Math.random() * 6 + 4,
+                            c: colors[Math.floor(Math.random() * colors.length)],
+                            a: Math.random() * 360,
+                            va: (Math.random() - 0.5) * 12,
+                            l: 95
+                        });
+                    }
+                    if (!confettiActive) {
+                        confettiActive = true;
+                        drawConfetti();
+                    }
+                }
+
+                function drawConfetti() {
+                    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    for (var i = confetti.length - 1; i >= 0; i--) {
+                        var p = confetti[i];
+                        confettiCtx.save();
+                        confettiCtx.translate(p.x, p.y);
+                        confettiCtx.rotate((p.a * Math.PI) / 180);
+                        confettiCtx.globalAlpha = Math.max(0, p.l / 95);
+                        confettiCtx.fillStyle = p.c;
+                        confettiCtx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.6);
+                        confettiCtx.restore();
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.34;
+                        p.a += p.va;
+                        p.l -= 1.4;
+                        if (p.l <= 0) confetti.splice(i, 1);
+                    }
+                    if (confetti.length > 0) {
+                        requestAnimationFrame(drawConfetti);
+                    } else {
+                        confettiActive = false;
+                        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                    }
+                }
+
+                window.updateLiveCounterUI();
+                resize();
+                initSnow();
+                drawSnow();
+                window.addEventListener("resize", function () {
+                    resize();
+                    initSnow();
+                });
+            } catch (err) {
+                console.error("UI initialization error:", err);
+            }
+        })();
+    </script>
+
+    <!-- ============================================================
+         PART 2: OPTIONAL NON-BLOCKING FIREBASE GLOBAL COUNTER
+         ============================================================ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const MAX_CLAIMS = 5;
+        const INITIAL_RESERVED = 0;
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+        const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let currentUser = null;
+        let card7DocRef = null;
+
+        async function initFirebaseCounter() {
+            if (!firebaseConfig) return;
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                if (!currentUser) return;
+
+                card7DocRef = doc(db, "artifacts", appId, "public", "data", "lucky_cards", "card7");
+
+                const snap = await getDoc(card7DocRef);
+                if (!snap.exists()) {
+                    await setDoc(card7DocRef, {
+                        claimedCount: INITIAL_RESERVED,
+                        maxClaims: MAX_CLAIMS,
+                        updatedAt: Date.now()
+                    });
+                }
+
+                onSnapshot(
+                    card7DocRef,
+                    (docSnap) => {
+                        if (docSnap.exists()) {
+                            const data = docSnap.data();
+                            if (typeof data.claimedCount === "number") {
+                                window.__luckyState.claimedCount = data.claimedCount;
+                                window.updateLiveCounterUI();
+                            }
+                        }
+                    },
+                    (err) => console.error("Snapshot error:", err)
+                );
+            } catch (err) {
+                console.error("Firebase unavailable, continuing in local fallback mode:", err);
+            }
+        }
+
+        window.__attemptFirebaseClaim = async function () {
+            if (!db || !currentUser || !card7DocRef) {
+                if (window.__luckyState.claimedCount < MAX_CLAIMS) {
+                    window.__luckyState.claimedCount += 1;
+                    return { status: "won" };
+                }
+                return { status: "full" };
+            }
+
+            try {
+                const result = await runTransaction(db, async (tx) => {
+                    const docSnap = await tx.get(card7DocRef);
+                    const current = docSnap.exists()
+                        ? (docSnap.data().claimedCount ?? INITIAL_RESERVED)
+                        : INITIAL_RESERVED;
+                    if (current >= MAX_CLAIMS) {
+                        return { status: "full", newCount: current };
+                    }
+                    const nextCount = current + 1;
+                    tx.set(card7DocRef, {
+                        claimedCount: nextCount,
+                        maxClaims: MAX_CLAIMS,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                    return { status: "won", newCount: nextCount };
+                });
+                window.__luckyState.claimedCount = result.newCount;
+                return result;
+            } catch (err) {
+                console.error("Transaction failed:", err);
+                return { status: window.__luckyState.claimedCount < MAX_CLAIMS ? "won" : "full" };
+            }
+        };
+
+        initFirebaseCounter();
+    </script>
+</body>
+</html>
